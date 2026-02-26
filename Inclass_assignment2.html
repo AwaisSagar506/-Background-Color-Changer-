@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Mood Light</title>
+    <style>
+      body {
+        text-align: center;
+        padding-top: 100px;
+        transition: 0.5s;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 18px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <button onclick="changeMood()">Change Mood</button>
+
+    <script>
+      function changeMood() {
+        // 🔒 Color list locked inside function
+        const colors = ["lightblue", "lightgreen", "lightcoral"];
+
+        // Static variable banane ka simple trick
+        if (typeof changeMood.index === "undefined") {
+          changeMood.index = 0;
+        }
+
+        document.body.style.backgroundColor = colors[changeMood.index];
+
+        changeMood.index++;
+
+        if (changeMood.index >= colors.length) {
+          changeMood.index = 0;
+        }
+      }
+    </script>
+  </body>
+</html>
